@@ -1,0 +1,32 @@
+{% extends 'mahasiswa/base.html' %}
+{% load static %}
+
+{% block content %}
+  <h2>Daftar Mahasiswa</h2>
+  <a href="{% url 'tambah_mahasiswa' %}">+ Tambah Mahasiswa</a>
+  <table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+      <th>NIM</th>
+      <th>Nama</th>
+      <th>Program Studi</th>
+      <th>Angkatan</th>
+      <th>Aksi</th>
+    </tr>
+    {% for mhs in mahasiswas %}
+      <tr>
+        <td>{{ mhs.nim }}</td>
+        <td>{{ mhs.nama }}</td>
+        <td>{{ mhs.programstudi }}</td>
+        <td>{{ mhs.angkatan }}</td>
+        <td>
+          <a href="{% url 'edit_mahasiswa' mhs.id %}">Edit</a> |
+          <a href="{% url 'hapus_mahasiswa' mhs.id %}">Hapus</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="5" style="text-align:center;">Belum ada data.</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}
